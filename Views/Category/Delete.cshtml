@@ -1,0 +1,14 @@
+﻿@model dotnet_mvc_expense_tracker.Models.Category
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Hapus Kategori";
+}
+<h2>Hapus Kategori</h2>
+<div class="alert alert-danger">
+    Apakah kamu yakin ingin menghapus kategori <strong>@Model.Name</strong>?
+</div>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Hapus</button>
+    <a asp-action="Index" class="btn btn-secondary">Batal</a>
+</form>

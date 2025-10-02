@@ -1,0 +1,43 @@
+﻿@model IEnumerable<dotnet_mvc_expense_tracker.Models.Category>
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Category List";
+}
+<h2>Category List</h2>
+<a class="btn btn-primary mb-3" asp-action="Create">Tambah Data</a>
+<table id="categoryTable" class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Type</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Id</td>
+                <td>@c.Type</td>
+                <td>@c.Name</td>
+                <td>@c.Description</td>
+                <td>@c.Status</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@c.Id" class="btn btn-info btn-sm">Lihat</a>
+                    <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@c.Id" class="btn btn-danger btn-sm">Hapus</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+@section Scripts {
+    <script>
+        $(function () {
+            $('#categoryTable').DataTable();
+        });
+    </script>
+}

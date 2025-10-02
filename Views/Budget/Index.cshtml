@@ -1,0 +1,47 @@
+﻿@model IEnumerable<dotnet_mvc_expense_tracker.Models.Budget>
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Budget List";
+}
+<h2>Budget List</h2>
+<a class="btn btn-primary mb-3" asp-action="Create">Tambah Data</a>
+<table id="budgetTable" class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Kategori</th>
+            <th>Name</th>
+            <th>Total Budget</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Status</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var b in Model)
+        {
+            <tr>
+                <td>@b.Id</td>
+                <td>@b.Category?.Name</td>
+                <td>@b.Name</td>
+                <td>@b.TotalBudget</td>
+                <td>@b.StartDate.ToShortDateString()</td>
+                <td>@b.EndDate.ToShortDateString()</td>
+                <td>@b.Status</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@b.Id" class="btn btn-info btn-sm">Lihat</a>
+                    <a asp-action="Edit" asp-route-id="@b.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@b.Id" class="btn btn-danger btn-sm">Hapus</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+@section Scripts {
+    <script>
+        $(function () {
+            $('#budgetTable').DataTable();
+        });
+    </script>
+}
